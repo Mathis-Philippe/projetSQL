@@ -1,0 +1,8 @@
+CREATE ROLE admin_db WITH SUPERUSER LOGIN PASSWORD 'admin123';
+CREATE ROLE direction LOGIN PASSWORD 'dir123';
+CREATE ROLE intervenant LOGIN PASSWORD 'prof123';
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO direction;
+
+GRANT SELECT ON Etudiant, Module, Formation TO intervenant;
+GRANT INSERT, UPDATE ON Evaluation TO intervenant;
